@@ -33,6 +33,17 @@ body {
   line-height: 1.55;
 }
 
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(201, 137, 67, 0.08), transparent 20%),
+    radial-gradient(circle at 80% 25%, rgba(15, 118, 110, 0.08), transparent 18%);
+  animation: driftGlow 16s ease-in-out infinite alternate;
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -160,6 +171,36 @@ a {
   color: var(--brand-dark);
 }
 
+.menu a,
+.topbar-contact a,
+.topbar-cta,
+.button,
+.floating-button {
+  transition: transform 220ms ease, color 220ms ease, background 220ms ease,
+    box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.menu a {
+  position: relative;
+}
+
+.menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--brand));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms ease;
+}
+
+.menu a:hover::after {
+  transform: scaleX(1);
+}
+
 .hero {
   position: relative;
   padding: 96px 0 56px;
@@ -213,6 +254,7 @@ a {
   border-radius: var(--radius-lg);
   background: rgba(255, 253, 248, 0.14);
   border: 1px solid rgba(255, 255, 255, 0.22);
+  animation: fadeUp 0.8s ease both;
 }
 
 .eyebrow,
@@ -239,6 +281,7 @@ a {
   font-size: clamp(2.6rem, 6vw, 4.9rem);
   max-width: 11ch;
   color: #fff;
+  animation: fadeUp 0.9s ease both;
 }
 
 .hero-text,
@@ -262,6 +305,7 @@ a {
   flex-wrap: wrap;
   gap: 10px;
   margin-top: 22px;
+  animation: fadeUp 1.05s ease both;
 }
 
 .hero-points span,
@@ -289,6 +333,7 @@ a {
   flex-wrap: wrap;
   gap: 14px;
   margin-top: 28px;
+  animation: fadeUp 1.2s ease both;
 }
 
 .button {
@@ -304,6 +349,7 @@ a {
 
 .button:hover {
   transform: translateY(-2px);
+  box-shadow: 0 16px 26px rgba(17, 24, 39, 0.16);
 }
 
 .button.primary {
@@ -322,6 +368,7 @@ a {
   position: relative;
   overflow: hidden;
   align-self: end;
+  animation: fadeLeft 1s ease both;
 }
 
 .hero-card img,
@@ -369,6 +416,13 @@ a {
   border-radius: var(--radius-sm);
   background: rgba(255, 255, 255, 0.56);
   border: 1px solid rgba(30, 43, 40, 0.08);
+  transition: transform 220ms ease, background 220ms ease, border-color 220ms ease;
+}
+
+.service-matrix div:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.76);
+  border-color: rgba(15, 118, 110, 0.2);
 }
 
 .service-matrix strong {
@@ -406,6 +460,15 @@ a {
   margin-top: 24px;
   border-radius: var(--radius-md);
   box-shadow: var(--shadow);
+}
+
+.section-photo img {
+  transition: transform 700ms ease, filter 350ms ease;
+}
+
+.section-photo:hover img {
+  transform: scale(1.04);
+  filter: saturate(1.05);
 }
 
 .section-photo.portrait {
@@ -498,6 +561,22 @@ a {
   background: rgba(255, 253, 248, 0.74);
   border: 1px solid rgba(30, 43, 40, 0.08);
   box-shadow: var(--shadow);
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.metrics-grid article:hover,
+.detail-card:hover,
+.coverage-list article:hover,
+.commitment-grid article:hover,
+.card:hover,
+.reason-list article:hover,
+.news-placeholder article:hover,
+.intro-panel:hover,
+.process-note:hover,
+.audience-strip:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 48px rgba(17, 24, 39, 0.16);
+  border-color: rgba(15, 118, 110, 0.16);
 }
 
 .metrics-grid strong {
@@ -701,6 +780,7 @@ a {
   inset: -7px;
   border-radius: 50%;
   border: 2px solid rgba(255, 255, 255, 0.42);
+  animation: pulseRing 2.4s ease-out infinite;
 }
 
 .floating-button.zalo {
@@ -715,6 +795,10 @@ a {
 .floating-button.email {
   background: radial-gradient(circle at 30% 30%, #0f766e, #0a4f4a);
   animation-delay: 0.4s;
+}
+
+.floating-button:hover {
+  transform: scale(1.08);
 }
 
 .floating-symbol {
@@ -755,6 +839,52 @@ a {
   }
   100% {
     transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeLeft {
+  from {
+    opacity: 0;
+    transform: translateX(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    opacity: 0.6;
+    transform: scale(0.92);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes driftGlow {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(12px, -8px, 0);
   }
 }
 
